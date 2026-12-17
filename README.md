@@ -3,355 +3,408 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>집중 타이머 & 할 일</title>
+  <title>내 링크 & 도구 모음</title>
   <style>
     :root {
-      --bg: #f5f7fb;
-      --card: #ffffff;
-      --text: #222222;
-      --muted: #666666;
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-alt: #faf8f5;
+      --text: #18181b;
+      --muted: #6b7280;
       --border: #e5e7eb;
-      --primary: #2563eb;
-      --secondary-bg: #e5e7eb;
-      --secondary-text: #111111;
-      --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --header-trending: linear-gradient(90deg, #86efac, #93c5fd, #f9a8d4);
+      --header-fav: #f472b6;
+      --header-sponsor: #818cf8;
+      --header-new: #5eead4;
+      --header-writing: #fca5a5;
+      --header-image: #fdba74;
     }
 
     body.dark {
       --bg: #111827;
-      --card: #1f2937;
-      --text: #f3f4f6;
+      --surface: #1f2937;
+      --surface-alt: #182232;
+      --text: #f9fafb;
       --muted: #9ca3af;
       --border: #374151;
-      --primary: #3b82f6;
-      --secondary-bg: #374151;
-      --secondary-text: #f3f4f6;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --accent: #60a5fa;
+      --accent-soft: #1e3a8a;
+      --header-trending: linear-gradient(90deg, #15803d, #1d4ed8, #be185d);
+      --header-fav: #db2777;
+      --header-sponsor: #4f46e5;
+      --header-new: #0d9488;
+      --header-writing: #e11d48;
+      --header-image: #ea580c;
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
-      font-family: Arial, sans-serif;
-      max-width: 480px;
-      margin: 32px auto;
-      padding: 20px;
+      margin: 0;
+      padding: 0 0 48px;
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background: var(--bg);
       color: var(--text);
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .top-bar {
+    .app-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--surface);
+      min-height: 100vh;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    /* 상단바 */
+    .topbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 10;
     }
 
-    .top-bar h1 {
-      font-size: 20px;
-      margin: 0;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .card h2 {
-      margin-top: 0;
-      font-size: 18px;
-    }
-
-    .timer {
-      font-size: 44px;
-      font-weight: bold;
-      text-align: center;
-      margin: 14px 0;
-      letter-spacing: 1px;
-    }
-
-    .row {
+    .brand {
       display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.3px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
     }
 
-    .preset-row {
-      display: flex;
-      gap: 6px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    button {
-      padding: 8px 14px;
-      border: none;
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
       border-radius: 8px;
-      cursor: pointer;
-      background: var(--primary);
-      color: #fff;
-      font-size: 14px;
-      transition: opacity 0.15s ease;
-    }
-
-    button:hover {
-      opacity: 0.9;
-    }
-
-    button.secondary {
-      background: var(--secondary-bg);
-      color: var(--secondary-text);
-    }
-
-    button.small {
-      padding: 6px 10px;
+      padding: 7px 11px;
       font-size: 13px;
+      cursor: pointer;
     }
 
-    input[type="text"],
-    input[type="number"] {
+    .icon-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* 검색 및 필터 영역 */
+    .toolbar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .filter-select {
       padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 14px;
-      background: var(--card);
+      background: var(--surface);
       color: var(--text);
+      font-size: 13px;
     }
 
-    input[type="text"] {
-      flex: 1;
+    /* 새 링크 추가 폼 */
+    .add-panel {
+      display: none;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--accent-soft);
     }
 
-    input[type="number"] {
-      width: 72px;
-      text-align: center;
+    .add-panel.open {
+      display: block;
     }
 
-    ul {
-      list-style: none;
-      padding: 0;
-      margin-top: 12px;
-      margin-bottom: 0;
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    li {
+    .add-grid input,
+    .add-grid select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* 2단 보드 레이아웃 */
+    .board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 720px) {
+      .board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .col {
+      border-right: 1px solid var(--border);
+    }
+
+    .col:last-child {
+      border-right: none;
+    }
+
+    .section-header {
+      padding: 11px 14px;
+      font-weight: 800;
+      font-size: 15px;
+      color: #111827;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 4px;
+      border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
+    }
+
+    .section-header:first-child {
+      border-top: none;
+    }
+
+    .hdr-trending { background: var(--header-trending); }
+    .hdr-fav { background: var(--header-fav); }
+    .hdr-sponsor { background: var(--header-sponsor); color: #ffffff; }
+    .hdr-new { background: var(--header-new); }
+    .hdr-writing { background: var(--header-writing); }
+    .hdr-image { background: var(--header-image); }
+
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
     }
 
-    li:last-child {
-      border-bottom: none;
+    .item-row:nth-child(even) {
+      background: var(--surface-alt);
     }
 
-    .done {
-      text-decoration: line-through;
-      color: var(--muted);
+    .item-link {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 15px;
+      font-weight: 500;
+      word-break: break-all;
     }
 
-    .todo-text {
-      cursor: pointer;
-      flex: 1;
-      word-break: break-word;
+    .item-link:hover {
+      color: var(--accent);
     }
 
-    .helper {
+    .item-meta {
       font-size: 12px;
       color: var(--muted);
-      text-align: center;
-      margin-top: 6px;
+      margin-top: 2px;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .mini-btn.active {
+      background: #fef08a;
+      color: #111827;
+      border-color: #eab308;
+      font-weight: 700;
+    }
+
+    .empty-box {
+      padding: 18px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .plus-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <h1>집중 타이머 & 할 일</h1>
-    <button id="themeBtn" class="secondary small">다크 모드</button>
-  </div>
+  <div class="app-shell">
+    <!-- 상단바 -->
+    <header class="topbar">
+      <div class="brand">
+        <span>한국어 링크 모음판</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="toggleAddBtn" class="icon-btn primary">+ 링크 추가</button>
+        <button id="themeBtn" class="icon-btn">다크 모드</button>
+      </div>
+    </header>
 
-  <div class="card">
-    <h2>집중 타이머</h2>
-    <div class="timer" id="timer">25:00</div>
-    <div class="row">
-      <button id="startBtn">시작</button>
-      <button class="secondary" id="pauseBtn">일시정지</button>
-      <button class="secondary" id="resetBtn">초기화</button>
+    <!-- 검색 및 카테고리 필터 -->
+    <div class="toolbar">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="이름이나 설명으로 링크 검색..."
+      />
+      <select id="categoryFilter" class="filter-select">
+        <option value="전체">전체 카테고리</option>
+        <option value="이번 주 인기">이번 주 인기</option>
+        <option value="추천 스폰서">추천 스폰서</option>
+        <option value="새로 추가된 도구">새로 추가된 도구</option>
+        <option value="글쓰기 · 콘텐츠">글쓰기 · 콘텐츠</option>
+        <option value="이미지 생성">이미지 생성</option>
+      </select>
+      <button id="resetFilterBtn" class="icon-btn">초기화</button>
     </div>
 
-    <div class="preset-row">
-      <button class="secondary small preset-btn" data-min="10">10분</button>
-      <button class="secondary small preset-btn" data-min="25">25분</button>
-      <button class="secondary small preset-btn" data-min="50">50분</button>
-      <input type="number" id="customMinutes" min="1" max="180" value="25" />
-      <button class="small" id="applyMinBtn">적용</button>
-    </div>
-    <div class="helper">1~180분 사이로 직접 설정할 수 있어요.</div>
-  </div>
+    <!-- 새 링크 추가 패널 -->
+    <section id="addPanel" class="add-panel">
+      <div class="add-grid">
+        <input type="text" id="newName" placeholder="사이트·도구 이름 (예: 노션)" />
+        <input type="url" id="newUrl" placeholder="주소 (https://...)" />
+        <select id="newCategory">
+          <option value="이번 주 인기">이번 주 인기</option>
+          <option value="추천 스폰서">추천 스폰서</option>
+          <option value="새로 추가된 도구">새로 추가된 도구</option>
+          <option value="글쓰기 · 콘텐츠">글쓰기 · 콘텐츠</option>
+          <option value="이미지 생성">이미지 생성</option>
+        </select>
+        <input type="text" id="newNote" placeholder="간단 메모 (선택)" />
+      </div>
+      <div style="display: flex; gap: 8px; justify-content: flex-end;">
+        <button id="cancelAddBtn" class="icon-btn">취소</button>
+        <button id="saveNewBtn" class="icon-btn primary">목록에 저장</button>
+      </div>
+    </section>
 
-  <div class="card">
-    <h2>오늘 할 일</h2>
-    <div class="row">
-      <input type="text" id="todoInput" placeholder="할 일을 입력하세요" />
-      <button id="addBtn">추가</button>
-    </div>
-    <ul id="todoList"></ul>
+    <!-- 본문 2단 보드 -->
+    <main class="board">
+      <!-- 왼쪽 열 -->
+      <div class="col">
+        <div class="section-header hdr-trending">
+          <span>이번 주 인기</span>
+          <span id="countTrending"></span>
+        </div>
+        <ul id="listTrending" class="item-list"></ul>
+
+        <div class="section-header hdr-sponsor">
+          <span>추천 스폰서</span>
+          <span id="countSponsor"></span>
+        </div>
+        <ul id="listSponsor" class="item-list"></ul>
+
+        <div class="section-header hdr-new">
+          <span>새로 추가된 도구</span>
+          <span id="countNew"></span>
+        </div>
+        <ul id="listNew" class="item-list"></ul>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="col">
+        <div class="section-header hdr-fav">
+          <span>즐겨찾기</span>
+          <span id="countFav"></span>
+        </div>
+        <ul id="listFav" class="item-list"></ul>
+
+        <div class="section-header hdr-writing">
+          <span>글쓰기 · 콘텐츠</span>
+          <span id="countWriting"></span>
+        </div>
+        <ul id="listWriting" class="item-list"></ul>
+
+        <div class="section-header hdr-image">
+          <span>이미지 생성</span>
+          <span id="countImage"></span>
+        </div>
+        <ul id="listImage" class="item-list"></ul>
+      </div>
+    </main>
   </div>
 
   <script>
-    // 1. 다크 모드 설정 및 저장
-    const themeBtn = document.getElementById("themeBtn");
-    const savedTheme = localStorage.getItem("theme");
+    const 저장키_항목 = "kr_link_board_items_v1";
+    const 저장키_즐겨찾기 = "kr_link_board_favs_v1";
+    const 저장키_테마 = "kr_link_board_theme_v1";
 
-    function applyTheme(theme) {
-      if (theme === "dark") {
-        document.body.classList.add("dark");
-        themeBtn.textContent = "라이트 모드";
-      } else {
-        document.body.classList.remove("dark");
-        themeBtn.textContent = "다크 모드";
-      }
-      localStorage.setItem("theme", theme);
-    }
+    const 기본항목들 = [
+      { id: "t1", name: "챗지피티 (ChatGPT)", url: "https://chatgpt.com", category: "이번 주 인기", note: "대화·요약·아이디어 정리" },
+      { id: "t2", name: "런웨이 (Runway)", url: "https://runwayml.com", category: "이번 주 인기", note: "영상 제작 도구" },
+      { id: "t3", name: "깃허브 코파일럿 (GitHub Copilot)", url: "https://github.com/features/copilot", category: "이번 주 인기", note: "코드 작성 보조" },
 
-    applyTheme(savedTheme === "dark" ? "dark" : "light");
+      { id: "s1", name: "퍼플렉시티 프로 (Perplexity)", url: "https://www.perplexity.ai", category: "추천 스폰서", note: "출처 기반 검색" },
+      { id: "s2", name: "프레이머 AI (Framer)", url: "https://www.framer.com", category: "추천 스폰서", note: "웹사이트 제작" },
 
-    themeBtn.addEventListener("click", () => {
-      const isDark = document.body.classList.contains("dark");
-      applyTheme(isDark ? "light" : "dark");
-    });
-
-    // 2. 타이머 및 시간 설정
-    let defaultMinutes = Number(localStorage.getItem("timer_minutes")) || 25;
-    let secondsLeft = defaultMinutes * 60;
-    let intervalId = null;
-
-    const timerEl = document.getElementById("timer");
-    const startBtn = document.getElementById("startBtn");
-    const pauseBtn = document.getElementById("pauseBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const customMinutesInput = document.getElementById("customMinutes");
-    const applyMinBtn = document.getElementById("applyMinBtn");
-    const presetBtns = document.querySelectorAll(".preset-btn");
-
-    customMinutesInput.value = defaultMinutes;
-
-    function renderTimer() {
-      const mins = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
-      const secs = String(secondsLeft % 60).padStart(2, "0");
-      timerEl.textContent = `${mins}:${secs}`;
-    }
-
-    function stopTimer() {
-      clearInterval(intervalId);
-      intervalId = null;
-    }
-
-    function setTimerMinutes(minutes) {
-      const validMinutes = Math.min(180, Math.max(1, Math.floor(minutes)));
-      defaultMinutes = validMinutes;
-      secondsLeft = validMinutes * 60;
-      customMinutesInput.value = validMinutes;
-      localStorage.setItem("timer_minutes", String(validMinutes));
-      stopTimer();
-      renderTimer();
-    }
-
-    startBtn.addEventListener("click", () => {
-      if (intervalId) return;
-      intervalId = setInterval(() => {
-        if (secondsLeft > 0) {
-          secondsLeft -= 1;
-          renderTimer();
-        } else {
-          stopTimer();
-          alert("집중 시간이 끝났어요!");
-        }
-      }, 1000);
-    });
-
-    pauseBtn.addEventListener("click", stopTimer);
-
-    resetBtn.addEventListener("click", () => {
-      stopTimer();
-      secondsLeft = defaultMinutes * 60;
-      renderTimer();
-    });
-
-    presetBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setTimerMinutes(Number(btn.dataset.min));
-      });
-    });
-
-    applyMinBtn.addEventListener("click", () => {
-      const value = Number(customMinutesInput.value);
-      if (!value || value < 1) {
-        alert("1분 이상의 숫자를 입력해 주세요.");
-        return;
-      }
-      setTimerMinutes(value);
-    });
-
-    customMinutesInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") applyMinBtn.click();
-    });
-
-    // 3. 할 일 목록
-    const todoInput = document.getElementById("todoInput");
-    const addBtn = document.getElementById("addBtn");
-    const todoList = document.getElementById("todoList");
-    let todos = JSON.parse(localStorage.getItem("my_todos") || "[]");
-
-    function saveAndRenderTodos() {
-      localStorage.setItem("my_todos", JSON.stringify(todos));
-      todoList.innerHTML = "";
-      todos.forEach((todo, index) => {
-        const li = document.createElement("li");
-        const span = document.createElement("span");
-        span.textContent = todo.text;
-        span.className = todo.done ? "todo-text done" : "todo-text";
-        span.addEventListener("click", () => {
-          todos[index].done = !todos[index].done;
-          saveAndRenderTodos();
-        });
-
-        const delBtn = document.createElement("button");
-        delBtn.textContent = "삭제";
-        delBtn.className = "secondary small";
-        delBtn.addEventListener("click", () => {
-          todos.splice(index, 1);
-          saveAndRenderTodos();
-        });
-
-        li.appendChild(span);
-        li.appendChild(delBtn);
-        todoList.appendChild(li);
-      });
-    }
-
-    addBtn.addEventListener("click", () => {
-      const text = todoInput.value.trim();
-      if (!text) return;
-      todos.push({ text, done: false });
-      todoInput.value = "";
-      saveAndRenderTodos();
-    });
-
-    todoInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") addBtn.click();
-    });
-
-    renderTimer();
-    saveAndRenderTodos();
-  </script>
-</body>
-</html>
+      { id: "n1", name: "애드크리에이티브 AI", url: "https://www.adcreative.ai", category: "새로 추가된 도구", note: "2026년 4월 27일 추가" },
+      { id: "n2", name: "오코야 (Ocoya)", url: "https://www.ocoya.com", category: "새로 추가된 도구",
